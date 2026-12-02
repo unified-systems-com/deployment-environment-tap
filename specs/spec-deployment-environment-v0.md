@@ -15,6 +15,15 @@ pack: one key per environment, `deployment.environment.<name>`, valued `member`.
 This plugin ships no TAP-managed types, so it declares no default dimensions; the pack's own nodes carry
 core's `tap.meta: dimension`.
 
+## Compatibility
+
+The plugin requires tap 0.6.4 or later (`requires_tap = ">=0.6.4"`). Tap 0.6.0 reset core to a compatibility
+floor: `validate_plugin` refuses a plugin whose floor admits an older core, and the GRIFT reader expects the
+headers that core's types had at the reset. Tap 0.6.4 is the release this plugin's CI runs against, and its
+reusable workflows (`plugin-ci`, `plugin-nightly`, `plugin-release-sbom`) are pinned to the v0.6.4 release commit.
+The plugin has no migrations and no collector, so neither the 0.6.0 migration reset nor the 0.6.4 run report
+changes anything else here.
+
 ## Philosophy
 
 A designed system is usually built more than once: a staging copy, a production copy, sandboxes for people
@@ -59,7 +68,7 @@ Nothing here says what KIND of fact a node is — that is `dcom`'s axis, and the
 | RID | Name | Status | Notes |
 | --- | --- | --- | --- |
 | req-deployment-environment-keying | [Keying Rule](#keying-rule) | Implemented | Key per environment, value `member`; shared nodes carry each key; absence is not "all" |
-| req-deployment-environment-pack | [The Dimension Pack](#the-dimension-pack) | Implemented | Family node plus `staging` and `production` keys; other environments mint on first use |
+| req-deployment-environment-pack | [The Dimension Pack](#the-dimension-pack) | Implemented | Family node plus `staging` and `production` keys; another environment is declared by the plugin that uses it |
 | req-deployment-environment-record | [CI Record and Tests](#ci-record-and-tests) | Implemented | The `ci` record seeds the pack; tests import it into a grid |
 
 ---
@@ -99,8 +108,15 @@ Status: `Implemented`
 
 `grift/dimensions.grift.json` seeds three `dimension` nodes: `deployment.environment` (the family, carrying the
 scheme), `deployment.environment.staging` and `deployment.environment.production`. No edges. There are no value
-nodes: a fixed `member` value has nothing to describe. Other environments — a customer sandbox — mint their own
-`deployment.environment.<name>` key on first use; the pack does not pre-seed them.
+nodes: a fixed `member` value has nothing to describe. The pack does not pre-seed other environments. A plugin
+that places nodes in another environment (a customer sandbox) declares its key itself, as a `dimension` node
+named `deployment.environment.<name>` in its own GRIFT, before stamping it: core resolves a dimension key only to
+a declared node and never mints one on first use (`req-grid-dimension-names-3` in core's
+`tap_grid/specs/spec-grid-dimension.md`). An earlier draft of this section said such keys were minted on first use;
+core stopped allowing that, and this section was corrected with the tap 0.6.4 cut-over.
+
+The bundle's GRIFT header states spine version 2 and `batch` type version 2, the versions those types had at
+tap's 0.6.0 compatibility floor; `dimension` is at 1.
 
 #### Acceptance Criteria
 

@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    # Pinned to unified-systems-com/tap main at da212f5c0cf73d50d644f1c608e14b47515ccee8 (2026-10-13).
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@86f9d918ad5ac2cce52225d3c5a4dd0596aab68e
+    # Pinned to the unified-systems-com/tap v0.6.4 release commit (tag v0.6.4, 2026-12-02).
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@85577c0c3b2414da843ea72e54834b2ba097ef45 # v0.6.4
     with:
       plugin_slug: deployment_environment
