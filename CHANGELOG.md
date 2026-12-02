@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/unified-systems-com/deployment-environment-tap/compare/v0.1.1...v0.2.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires tap 0.6.4 or later.
+
+### Features
+
+* require tap 0.6.4; GRIFT headers at the 0.6.0 floor ([8dde955](https://github.com/unified-systems-com/deployment-environment-tap/commit/8dde9554f252090f20190bab875c82836ec2d01b))
+
 ## [0.1.1](https://github.com/unified-systems-com/deployment-environment-tap/compare/v0.1.0...v0.1.1) (2026-11-25)
 
 

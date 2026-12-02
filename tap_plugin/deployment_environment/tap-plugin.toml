@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.1.1" # x-release-please-version
+plugin_version = "0.2.0" # x-release-please-version
 requires_tap = ">=0.6.4"  # tap 0.6.0 is the compatibility floor (validate_plugin refuses below it) and its GRIFT reader wants spine 2 / batch 2 headers; 0.6.4 is the release this plugin CI-tests and pins its workflows to
 slug = "deployment_environment"
 name = "TAP Deployment Environment"
