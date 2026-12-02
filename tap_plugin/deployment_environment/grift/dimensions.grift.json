@@ -1,9 +1,9 @@
 {
   "metadata": {
     "grift_version": "1",
-    "spine_version": 1,
+    "spine_version": 2,
     "type_versions": {
-      "batch": 1,
+      "batch": 2,
       "dimension": 1
     }
   },
@@ -19,7 +19,7 @@
       "batch_node": {
         "source": "tap_plugin.deployment_environment.grift.dimensions",
         "name": "deployment environment Dimension Pack v0.1.1",
-        "description": "The deployment-environment dimension pack (req-deployment-environment-pack): the family node and the two seeded environment keys, staging and production. Other environments (customer sandboxes) mint their own `deployment.environment.<name>` key on first use; no edges."
+        "description": "The deployment-environment dimension pack (req-deployment-environment-pack): the family node and the two seeded environment keys, staging and production. Another environment (a customer sandbox) is declared by the plugin that places nodes in it: that plugin ships a `dimension` node named `deployment.environment.<name>` before stamping the key, because core resolves dimension keys to declared nodes and never mints one on first use. No edges."
       },
       "nodes": [
         {
