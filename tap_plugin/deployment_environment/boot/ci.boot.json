@@ -1,5 +1,10 @@
 {
   "version": 1,
+  "identity": {
+    "grid_id": "environment",
+    "secret_key": "environment",
+    "note": "Development and CI: TAP_GRID_ID and SECRET_KEY come from the environment, and no initializer runs (tap#1731)."
+  },
   "description": "deployment_environment CI record (req-boot-bootstrap-ci-record): installs this plugin alone (no dependencies; core's dimension model is the only type it writes) and seeds its pack, proving the bundle imports against a real grid. Offline, credential-free; the consumer flips self to editable.",
   "install": {
     "plugins": [
