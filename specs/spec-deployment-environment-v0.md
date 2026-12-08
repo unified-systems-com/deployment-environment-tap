@@ -17,12 +17,13 @@ core's `tap.meta: dimension`.
 
 ## Compatibility
 
-The plugin requires tap 0.6.4 or later (`requires_tap = ">=0.6.4"`). Tap 0.6.0 reset core to a compatibility
+The plugin requires tap 0.7.1 or later (`requires_tap = ">=0.7.1"`). Tap 0.6.0 reset core to a compatibility
 floor: `validate_plugin` refuses a plugin whose floor admits an older core, and the GRIFT reader expects the
-headers that core's types had at the reset. Tap 0.6.4 is the release this plugin's CI runs against, and its
-reusable workflows (`plugin-ci`, `plugin-nightly`, `plugin-release-sbom`) are pinned to the v0.6.4 release commit.
-The plugin has no migrations and no collector, so neither the 0.6.0 migration reset nor the 0.6.4 run report
-changes anything else here.
+headers that core's types had at the reset. Tap 0.7.1 is the fleet floor (tap#1760): it carries the boot-record
+identity block (tap#1759), which this plugin's `ci` record now states. It is the release this plugin's CI runs
+against, and its reusable workflows (`plugin-ci`, `plugin-nightly`, `plugin-release-sbom`) are pinned to the
+v0.7.1 release commit. The plugin has no migrations and no collector, so neither the 0.6.0 migration reset nor
+the run changes since 0.6.4 change anything else here.
 
 ## Philosophy
 
