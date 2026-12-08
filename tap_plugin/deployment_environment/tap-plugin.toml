@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.2.0" # x-release-please-version
+plugin_version = "0.2.1" # x-release-please-version
 requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760); 0.7.1 is the release this plugin CI-tests and pins its workflows to. Core still refuses GRIFT headers below its record floors (the tap 0.6.0 reset: spine 2 / batch 2), which this pack states
 slug = "deployment_environment"
 name = "TAP Deployment Environment"
@@ -19,4 +19,4 @@ dimensions = "grift/dimensions.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (empty) + self, offline, credential-free, seeding the pack. The consumer flips self to editable."
-sha256 = "0eeb1a2d6d2850b023b9a8a05bed5fc75f591a3810c3690b503c96b3236e8e38"
+sha256 = "894b1f2390092b21fdb9a1f826526bbb4783e45ac98c76ec6dfd226c3e0aae3f"
