@@ -7,6 +7,7 @@
   },
   "description": "deployment_environment CI record (req-boot-bootstrap-ci-record): installs this plugin alone (no dependencies; core's dimension model is the only type it writes) and seeds its pack, proving the bundle imports against a real grid. Offline, credential-free; the consumer flips self to editable.",
   "install": {
+    "offline": false,
     "plugins": [
       {
         "slug": "deployment_environment",
