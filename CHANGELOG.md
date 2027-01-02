@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/unified-systems-com/deployment-environment-tap/compare/v0.3.0...v0.3.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* require tap 0.10.0 ([c61f52e](https://github.com/unified-systems-com/deployment-environment-tap/commit/c61f52e0e74fba7f4016cb3b281f4a108ae55f26))
+* require tap 0.10.0 ([4bbe25f](https://github.com/unified-systems-com/deployment-environment-tap/commit/4bbe25faba4be89c5e50079176daf3e7a93d0250))
+
 ## [0.3.0](https://github.com/unified-systems-com/deployment-environment-tap/compare/v0.2.1...v0.3.0) (2026-12-31)
 
 
