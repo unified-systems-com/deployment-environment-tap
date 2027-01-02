@@ -17,9 +17,9 @@ core's `tap.meta: dimension`.
 
 ## Compatibility
 
-The plugin requires tap 0.10 (`requires_tap = ">=0.10.0-rc.1"`), the first tap 0.10 candidate. Tap 0.10 is a breaking release: it boots fresh grids only, and it requires every boot record to state `install.offline` and every edge type to state `at_most_one_live_per_source` (tap#1760). Its `ci` record states `install.offline` as false. This is the release line this plugin's CI runs
+The plugin requires tap 0.10 (`requires_tap = ">=0.10.0"`). Tap 0.10 is a breaking release: it boots fresh grids only, and it requires every boot record to state `install.offline` and every edge type to state `at_most_one_live_per_source` (tap#1760). Its `ci` record states `install.offline` as false. This is the release line this plugin's CI runs
 against, and its reusable workflows (`plugin-ci`, `plugin-nightly`, `plugin-release-sbom`) are pinned to the
-v0.10.0-rc.1 release commit. The plugin has no migrations, no edge types and no collector, so nothing else in 0.10 changes anything here.
+v0.10.0 release commit. The plugin has no migrations, no edge types and no collector, so nothing else in 0.10 changes anything here.
 
 ## Philosophy
 
